@@ -107,6 +107,16 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
 
 
         drawerLayout = findViewById(R.id.drawerLayout);
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                    drawerLayout.closeDrawer(GravityCompat.START);
+                } else {
+                    finish();
+                }
+            }
+        });
         Toolbar toolbar = findViewById(R.id.toolbar);
         NavigationView navigationView = findViewById(R.id.navigationView);
         navigationView.bringToFront();
@@ -198,25 +208,44 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
     @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
-        switch (menuItem.getItemId()) {
-            case R.id.Faculity1 -> startActivity(new Intent(this, Faculity.class));
-            case R.id.Team -> startActivity(new Intent(this, Members.class));
-            case R.id.Devteam -> startActivity(new Intent(this, DevTeam.class));
-            case R.id.AboutClub -> startActivity(new Intent(this, AboutClub.class));
-            case R.id.Feedback -> startActivity(new Intent(this, Report.class));
-            case R.id.share -> {
-                String url = "https://play.google.com/store/apps/details?id=com.sourav.aiotclub1";
-                Intent shareIntent = new Intent(Intent.ACTION_SEND);
-                shareIntent.setType("text/plain");
-                shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Check out this app!");
-                shareIntent.putExtra(Intent.EXTRA_TEXT, "Hey! Try this app:\n" + url);
-                startActivity(Intent.createChooser(shareIntent, "Share via"));
-            }
 
-            case R.id.contactus -> startActivity(new Intent(this, Contact.class));
-//            case R.id.Gallery -> startActivity(new Intent(this, Gallery.class));
-            case R.id.terms -> startActivity(new Intent(this, TermCondition.class));
+        int id = menuItem.getItemId();
+
+        if (id == R.id.Faculity1) {
+            startActivity(new Intent(this, Faculity.class));
+
+        } else if (id == R.id.Team) {
+            startActivity(new Intent(this, Members.class));
+
+        } else if (id == R.id.Devteam) {
+            startActivity(new Intent(this, DevTeam.class));
+
+        } else if (id == R.id.AboutClub) {
+            startActivity(new Intent(this, AboutClub.class));
+
+        } else if (id == R.id.Feedback) {
+            startActivity(new Intent(this, Report.class));
+
+        } else if (id == R.id.share) {
+            String url = "https://play.google.com/store/apps/details?id=com.sourav.aiotclub1";
+
+            Intent shareIntent = new Intent(Intent.ACTION_SEND);
+            shareIntent.setType("text/plain");
+            shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Check out this app!");
+            shareIntent.putExtra(Intent.EXTRA_TEXT, "Hey! Try this app:\n" + url);
+
+            startActivity(Intent.createChooser(shareIntent, "Share via"));
+
+        } else if (id == R.id.contactus) {
+            startActivity(new Intent(this, Contact.class));
+
+            // } else if (id == R.id.Gallery) {
+            //     startActivity(new Intent(this, Gallery.class));
+
+        } else if (id == R.id.terms) {
+            startActivity(new Intent(this, TermCondition.class));
         }
+
         drawerLayout.closeDrawer(GravityCompat.START);
         return true;
     }
@@ -291,15 +320,5 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
             fabUpload.setVisibility(View.GONE);
         }
     }
-
-    @Override
-    public void onBackPressed() {
-        if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-            drawerLayout.closeDrawer(GravityCompat.START);
-        } else {
-            super.onBackPressed();
-        }
-    }
-
 
 }

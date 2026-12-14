@@ -18,7 +18,6 @@ dependencyResolutionManagement {
         mavenCentral()
         maven { url = uri("https://jitpack.io") }
 
-      // Ensure this is present
     }
 }
 
